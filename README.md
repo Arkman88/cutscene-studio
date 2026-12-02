@@ -209,10 +209,10 @@ Bug reports, feature suggestions and focused pull requests are welcome. When rep
 
 Keep changes compatible with the versioned scene format, preserve the shared playback core, and avoid introducing editor dependencies into the game runtime. Run `npm run build` and check the affected editor and export workflows before submitting changes.
 
+## Author
+
+Created and maintained by [Arkadii Burov](https://github.com/Arkman88).
+
 ## License
 
-No license has been specified in the current distribution. Check with the repository owner before redistributing or reusing the source code or bundled media assets.
-
-### Subtitle editor (1.1)
-
-Open **Subtitles** to add timed cues, choose a language, import/export SRT or WebVTT, and edit text styling. Drag or resize subtitle clips on the timeline. Legacy shot subtitles migrate automatically. Video exports burn in the selected language; standalone HTML and the updated game SDK support language selection.
+[MIT License](LICENSE) — Copyright (c) 2026 Arkadii Burov.

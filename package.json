@@ -19,5 +19,27 @@
     "@types/react-dom": "^19.0.0",
     "typescript": "^5.7.0",
     "vite": "^6.0.0"
-  }
+  },
+  "description": "Open-source browser-based 2D and 2.5D cinematic editor for games and interactive storytelling.",
+  "author": {
+    "name": "Arkadii Burov",
+    "url": "https://github.com/Arkman88"
+  },
+  "license": "MIT",
+  "homepage": "https://arkman88.github.io/cutscene-studio/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Arkman88/cutscene-studio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Arkman88/cutscene-studio/issues"
+  },
+  "keywords": [
+    "cutscene",
+    "animation",
+    "game-development",
+    "subtitles",
+    "timeline",
+    "2.5d"
+  ]
 }
