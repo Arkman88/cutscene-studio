@@ -18,6 +18,10 @@ No backend, account, API key, or paid service is required to run the editor.
 ![Cutscene Studio editor](docs/images/editor.png)
 -->
 
+## Screenshot
+
+![Cutscene Studio Editor](docs/images/editor.png)
+
 ## Features
 
 | Area | Capabilities |
