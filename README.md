@@ -18,10 +18,6 @@ No backend, account, API key, or paid service is required to run the editor.
 ![Cutscene Studio editor](docs/images/editor.png)
 -->
 
-## Screenshot
-
-![Cutscene Studio Editor](docs/images/editor.png)
-
 ## Features
 
 | Area | Capabilities |
@@ -216,3 +212,7 @@ Keep changes compatible with the versioned scene format, preserve the shared pla
 ## License
 
 No license has been specified in the current distribution. Check with the repository owner before redistributing or reusing the source code or bundled media assets.
+
+### Subtitle editor (1.1)
+
+Open **Subtitles** to add timed cues, choose a language, import/export SRT or WebVTT, and edit text styling. Drag or resize subtitle clips on the timeline. Legacy shot subtitles migrate automatically. Video exports burn in the selected language; standalone HTML and the updated game SDK support language selection.

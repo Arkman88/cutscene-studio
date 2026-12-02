@@ -13,3 +13,5 @@ const player=await loadCutscene(canvas,'/cutscenes/intro/manifest.json',{
 player.play();
 ```
 Pause game input and simulation before starting; resume on complete/skip. For Three.js use a DOM overlay or CanvasTexture with needsUpdate in the game loop. No Three.js dependency. Assets are preloaded into data URLs; large scenes increase memory. Browser autoplay rules apply.
+
+Studio 1.1: update the SDK and player together. `loadCutscene` accepts `subtitleLanguage` and the returned player exposes `setSubtitleLanguage(language)`. Existing `setSubtitles(boolean)` still controls visibility.

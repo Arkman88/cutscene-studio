@@ -1,3 +1,7 @@
+## 1.1.0
+
+- Independent timed subtitle cues, language selection, styling, SRT/VTT exchange and shared rendering.
+
 # Changelog
 
 ## 1.0.1

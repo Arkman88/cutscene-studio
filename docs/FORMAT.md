@@ -14,3 +14,7 @@ Layers are drawn bottom to top over the original shot image. Each layer has id, 
 
 ## v0.7 audio
 Optional clip fields: `track` (voice/music/ambient/fx, default voice), `offset` (source start seconds), `fadeIn`, `fadeOut` (seconds), `loop` (repeat from offset to source end). Optional `mixer`: `{master:1,tracks:{voice:{volume:1,mute:false,solo:false}}}`. Missing values retain old playback. Audio is bounded by the visual scene duration. Patch accepts audio and mixer.
+
+## Independent subtitles (Studio 1.1)
+
+Optional `subtitles` array: `{id, start, duration, text, language, style?}`. Times are absolute seconds; `subtitleLanguage` selects the rendered language. Style fields: `size` (pixels at 720p), `color`, `outline`, `stroke`, `background`, `position` (top/middle/bottom), `font` (system-ui/serif/monospace), `fade` (seconds). Old shot subtitles migrate to language `und` on import. Cues remain fixed in scene time when shots are reordered. SRT/VTT exchange preserves plain text and timing, not custom styling. Video burns in the selected language. HTML allows language selection. Exchange patches accept `subtitles` and `subtitleLanguage`.
