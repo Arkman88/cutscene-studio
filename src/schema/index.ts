@@ -1,0 +1,16 @@
+import {t as translate} from '../i18n';
+import {z} from 'zod';
+export const pose=z.object({zoom:z.number().min(1).max(4),x:z.number().min(-1).max(1),y:z.number().min(-1).max(1)});
+export const transform=z.object({x:z.number().min(-2).max(2),y:z.number().min(-2).max(2),scale:z.number().min(.01).max(8),rotation:z.number().min(-3600).max(3600),opacity:z.number().min(0).max(1)});
+export const keyframe=transform.extend({time:z.number().min(0).max(600)});
+export const visualLayer=z.object({id:z.string().min(1),image:z.string().min(1),name:z.string(),visible:z.boolean(),locked:z.boolean(),depth:z.number().min(0).max(3),easing:z.enum(['linear','easeInOut']),keys:z.array(keyframe).min(1)});
+export type VisualLayer=z.infer<typeof visualLayer>;export type Keyframe=z.infer<typeof keyframe>;
+export const effect=z.object({id:z.string(),type:z.enum(['steam','dust','smoke','sparks','flicker','vignette','blur','grade']),enabled:z.boolean(),amount:z.number().min(0).max(1),endAmount:z.number().min(0).max(1),x:z.number().min(0).max(1),y:z.number().min(0).max(1),size:z.number().min(.01).max(1),speed:z.number().min(0).max(4),color:z.string().regex(/^#[0-9a-fA-F]{6}$/)});
+export type Effect=z.infer<typeof effect>;
+export const shot=z.object({id:z.string().min(1),image:z.string(),duration:z.number().min(.2).max(600),camera:z.object({from:pose,to:pose,easing:z.enum(['linear','easeInOut'])}),transition:z.object({type:z.enum(['cut','fade','dissolve','blur']),duration:z.number().min(0).max(10)}),subtitle:z.string().default(''),brightness:z.number().min(.1).max(2).default(1),layers:z.array(visualLayer).optional(),effects:z.array(effect).max(32).optional()});
+export const audioClip=z.object({asset:z.string(),start:z.number().min(0),duration:z.number().positive(),volume:z.number().min(0).max(1),track:z.enum(['voice','music','ambient','fx']).optional(),offset:z.number().min(0).optional(),fadeIn:z.number().min(0).optional(),fadeOut:z.number().min(0).optional(),loop:z.boolean().optional()});
+export const mixer=z.object({master:z.number().min(0).max(1),tracks:z.record(z.object({volume:z.number().min(0).max(1),mute:z.boolean(),solo:z.boolean()}))});
+export const schema=z.object({version:z.literal(1),id:z.string(),title:z.string(),shots:z.array(shot),audio:z.array(audioClip).default([]),mixer:mixer.optional()}).superRefine((p,c)=>{if(new Set(p.shots.map(s=>s.id)).size!==p.shots.length)c.addIssue({code:'custom',message:translate('duplicate_shot_ids')});});
+export type Project=z.infer<typeof schema>;export type Shot=z.infer<typeof shot>;
+export const newShot=(image=''):Shot=>({id:crypto.randomUUID(),image,duration:4,camera:{from:{zoom:1,x:0,y:0},to:{zoom:1.08,x:0,y:0},easing:'easeInOut'},transition:{type:'cut',duration:0},subtitle:'',brightness:1});
+export const blank=():Project=>({version:1,id:crypto.randomUUID(),title:translate('new_cutscene'),shots:[],audio:[]});

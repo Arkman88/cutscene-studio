@@ -1,0 +1,4 @@
+import type{Project}from'../schema';export type Draft={project:Project,assets:Record<string,string>,references:string[]};
+function db():Promise<IDBDatabase>{return new Promise((ok,no)=>{const r=indexedDB.open('cutscene-studio',1);r.onupgradeneeded=()=>r.result.createObjectStore('drafts');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+export async function loadDraft():Promise<Draft|undefined>{const d=await db();return new Promise((ok,no)=>{const t=d.transaction('drafts');const r=t.objectStore('drafts').get('current');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);t.oncomplete=()=>d.close()})}
+export async function saveDraft(v:Draft){const d=await db();return new Promise<void>((ok,no)=>{const t=d.transaction('drafts','readwrite');t.objectStore('drafts').put(v,'current');t.oncomplete=()=>{d.close();ok()};t.onerror=t.onabort=()=>{d.close();no(t.error)}})}
